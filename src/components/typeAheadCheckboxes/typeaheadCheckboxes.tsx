@@ -21,7 +21,7 @@ import { TimesIcon } from '@patternfly/react-icons/';
 
 interface TypeaheadCheckboxesProps {
   onChange?: (selections: string[]) => void;
-  options: { value: string; label: string }[];
+  options: SelectOptionProps[];
   selectedOptions?: string[];
   placeholder?: string;
   menuToggleOuiaId?: number | string;
@@ -49,7 +49,10 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
     let filteredOptions = options;
 
     if (inputValue) {
-      filteredOptions = options.filter(option => option.label.toLowerCase().includes(inputValue.toLowerCase()));
+      filteredOptions = options.filter(option => {
+        const label = typeof option.children === 'string' ? option.children : String(option.value);
+        return label.toLowerCase().includes(inputValue.toLowerCase());
+      });
 
       if (!filteredOptions.length) {
         setSelectOptions([
@@ -67,10 +70,14 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
       }
     }
 
-    const selectedOptionsFiltered = filteredOptions.filter(option => selectedOptions.includes(option.value));
+    const selectedOptionsFiltered = filteredOptions.filter(option => selectedOptions.includes(option.value as string));
     const unselectedOptions = filteredOptions
-      .filter(option => !selectedOptions.includes(option.value))
-      .sort((a, b) => a.label.localeCompare(b.label));
+      .filter(option => !selectedOptions.includes(option.value as string))
+      .sort((a, b) => {
+        const aLabel = typeof a.children === 'string' ? a.children : String(a.value);
+        const bLabel = typeof b.children === 'string' ? b.children : String(b.value);
+        return aLabel.localeCompare(bLabel);
+      });
 
     const newOptions = [...selectedOptionsFiltered, ...unselectedOptions];
 
@@ -211,6 +218,7 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
         <TextInputGroupUtilities>
           {selectedOptions.length > 0 && (
             <Button
+              icon={<TimesIcon aria-hidden />}
               variant="plain"
               onClick={() => {
                 setInputValue('');
@@ -219,9 +227,7 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
               }}
               aria-label="Clear input value"
               ouiaId="credentials_list_clear_button"
-            >
-              <TimesIcon aria-hidden />
-            </Button>
+            />
           )}
         </TextInputGroupUtilities>
       </TextInputGroup>
@@ -242,14 +248,11 @@ const TypeaheadCheckboxes: React.FC<TypeaheadCheckboxesProps> = ({
         {selectOptions.map((option, index) => (
           <SelectOption
             {...(!option.isDisabled && { hasCheckbox: true })}
-            isSelected={selectedOptions.includes(option.value)}
+            isSelected={selectedOptions.includes(option.value as string)}
             key={option.value || option.children}
             isFocused={focusedItemIndex === index}
             className={option.className}
             id={`select-multi-typeahead-${String(option.value).replace(' ', '-')}`}
-            // Pass children before spreading ...option so it can be overridden by the consumer
-            // eslint-disable-next-line react/no-children-prop
-            children={option.label}
             {...option}
             ref={null}
           />
