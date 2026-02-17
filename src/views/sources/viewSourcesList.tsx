@@ -19,16 +19,17 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   List,
   ListItem,
-  Modal,
-  ModalVariant,
   PageSection,
   ToolbarContent,
   ToolbarItem,
-  getUniqueId
+  getUniqueId,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant
 } from '@patternfly/react-core';
 import { PlusCircleIcon } from '@patternfly/react-icons';
 import ActionMenu from '../../components/actionMenu/actionMenu';
@@ -176,34 +177,28 @@ const SourcesListView: React.FunctionComponent = () => {
           placeholderText: t('toolbar.label', { context: 'placeholder_filter_source_type' }),
           selectOptions: [
             {
-              key: API_DATA_SOURCE_TYPES.ANSIBLE,
-              label: API_DATA_SOURCE_TYPES.ANSIBLE,
-              value: t('dataSource.ansible')
+              value: API_DATA_SOURCE_TYPES.ANSIBLE,
+              children: t('dataSource.ansible')
             },
             {
-              key: API_DATA_SOURCE_TYPES.NETWORK,
-              label: API_DATA_SOURCE_TYPES.NETWORK,
-              value: t('dataSource.network')
+              value: API_DATA_SOURCE_TYPES.NETWORK,
+              children: t('dataSource.network')
             },
             {
-              key: API_DATA_SOURCE_TYPES.OPENSHIFT,
-              label: API_DATA_SOURCE_TYPES.OPENSHIFT,
-              value: t('dataSource.openshift')
+              value: API_DATA_SOURCE_TYPES.OPENSHIFT,
+              children: t('dataSource.openshift')
             },
             {
-              key: API_DATA_SOURCE_TYPES.RHACS,
-              label: API_DATA_SOURCE_TYPES.RHACS,
-              value: t('dataSource.rhacs')
+              value: API_DATA_SOURCE_TYPES.RHACS,
+              children: t('dataSource.rhacs')
             },
             {
-              key: API_DATA_SOURCE_TYPES.SATELLITE,
-              label: API_DATA_SOURCE_TYPES.SATELLITE,
-              value: t('dataSource.satellite')
+              value: API_DATA_SOURCE_TYPES.SATELLITE,
+              children: t('dataSource.satellite')
             },
             {
-              key: API_DATA_SOURCE_TYPES.VCENTER,
-              label: API_DATA_SOURCE_TYPES.VCENTER,
-              value: t('dataSource.vcenter')
+              value: API_DATA_SOURCE_TYPES.VCENTER,
+              children: t('dataSource.vcenter')
             }
           ]
         }
@@ -304,7 +299,7 @@ const SourcesListView: React.FunctionComponent = () => {
   const renderConnection = (source: SourceType) => {
     if (!sourceHasConnection(source)) {
       return (
-        <Button variant={ButtonVariant.link} isDisabled={true}>
+        <Button variant={ButtonVariant.plain} isDisabled={true}>
           <ContextIcon symbol="off" /> {t('table.label_status_not_started', { context: 'sources' })}
         </Button>
       );
@@ -318,7 +313,7 @@ const SourcesListView: React.FunctionComponent = () => {
     const statusString = t(`table.label_status_${source.connection.status}`, { context: 'sources' });
     return (
       <Button
-        variant={ButtonVariant.link}
+        variant={ButtonVariant.plain}
         onClick={() => {
           showConnections(source)
             .then(success => setConnectionsData(success))
@@ -337,7 +332,7 @@ const SourcesListView: React.FunctionComponent = () => {
   };
 
   return (
-    <PageSection variant="light">
+    <PageSection hasBodyWrapper={false}>
       {renderToolbar()}
       <Table aria-label="Example things table" variant="compact">
         <Thead>
@@ -356,12 +351,11 @@ const SourcesListView: React.FunctionComponent = () => {
           isNoData={currentPageItems.length === 0}
           errorEmptyState={<ErrorMessage title={t('view.error_title', { context: 'sources' })} />}
           noDataEmptyState={
-            <EmptyState>
-              <EmptyStateHeader
-                headingLevel="h4"
-                titleText={t('view.empty-state', { context: 'sources_title' })}
-                icon={<EmptyStateIcon icon={PlusCircleIcon} />}
-              />
+            <EmptyState
+              headingLevel="h4"
+              icon={PlusCircleIcon}
+              titleText={t('view.empty-state', { context: 'sources_title' })}
+            >
               <EmptyStateBody>{t('view.empty-state', { context: 'sources_description' })}</EmptyStateBody>
               <EmptyStateFooter>
                 <EmptyStateActions>{renderAddSourceButton()}</EmptyStateActions>
@@ -378,7 +372,7 @@ const SourcesListView: React.FunctionComponent = () => {
                 <Td columnKey="type">{getTranslatedSourceTypeLabel(source.source_type)}</Td>
                 <Td columnKey="credentials">
                   <Button
-                    variant={ButtonVariant.link}
+                    variant={ButtonVariant.plain}
                     onClick={() => {
                       setCredentialsSelected(source.credentials);
                     }}
@@ -389,7 +383,7 @@ const SourcesListView: React.FunctionComponent = () => {
                 <Td isActionCell columnKey="scan">
                   <Button
                     isDisabled={source.connection?.status === 'pending'}
-                    variant={ButtonVariant.link}
+                    variant={ButtonVariant.plain}
                     onClick={() => onScanSource(source)}
                     ouiaId="scan_button"
                   >
@@ -422,10 +416,21 @@ const SourcesListView: React.FunctionComponent = () => {
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
       <Modal
         variant={ModalVariant.small}
-        title={t('view.label', { context: 'credentials' })}
         isOpen={credentialsSelected.length > 0}
         onClose={() => setCredentialsSelected([])}
-        actions={[
+      >
+        <ModalHeader title={t('view.label', { context: 'credentials' })} />
+        <ModalBody>
+          <List isPlain isBordered>
+            {credentialsSelected
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map(c => (
+                <ListItem key={c.name}>{c.name}</ListItem>
+              ))}
+          </List>
+          {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="secondary"
@@ -435,16 +440,7 @@ const SourcesListView: React.FunctionComponent = () => {
           >
             {t('table.label', { context: 'close' })}
           </Button>
-        ]}
-      >
-        <List isPlain isBordered>
-          {credentialsSelected
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(c => (
-              <ListItem key={c.name}>{c.name}</ListItem>
-            ))}
-        </List>
-        {/* TODO: his modal should go on a list of getting it's own component * check PR #381 for details */}
+        </ModalFooter>
       </Modal>
       <ShowConnectionsModal
         isOpen={connectionsSelected !== undefined}
@@ -454,10 +450,17 @@ const SourcesListView: React.FunctionComponent = () => {
       />
       <Modal
         variant={ModalVariant.small}
-        title={t('form-dialog.confirmation', { context: 'title_delete-source' })}
         isOpen={pendingDeleteSource !== undefined}
         onClose={() => setPendingDeleteSource(undefined)}
-        actions={[
+      >
+        <ModalHeader title={t('form-dialog.confirmation', { context: 'title_delete-source' })} />
+        <ModalBody>
+          {t('form-dialog.confirmation_heading', {
+            context: 'delete-source',
+            name: pendingDeleteSource?.name
+          })}
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="danger"
@@ -471,16 +474,11 @@ const SourcesListView: React.FunctionComponent = () => {
             }}
           >
             {t('table.label', { context: 'delete' })}
-          </Button>,
+          </Button>
           <Button key="cancel" variant="link" onClick={() => setPendingDeleteSource(undefined)}>
             {t('form-dialog.label', { context: 'cancel' })}
           </Button>
-        ]}
-      >
-        {t('form-dialog.confirmation_heading', {
-          context: 'delete-source',
-          name: pendingDeleteSource?.name
-        })}
+        </ModalFooter>
       </Modal>
       {/* TODO: Simplify add/edit sources functionality * check PR #380 for details */}
       <AddSourceModal

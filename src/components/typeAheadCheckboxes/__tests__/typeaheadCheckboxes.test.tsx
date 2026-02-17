@@ -7,7 +7,7 @@ import { TypeaheadCheckboxes } from '../typeaheadCheckboxes';
 describe('TypeaheadCheckboxes', () => {
   it('should render a basic component', async () => {
     const props = {
-      options: [{ value: 'ipsum', label: 'Lorem' }]
+      options: [{ value: 'ipsum', children: 'Lorem' }]
     };
     const component = await shallowComponent(<TypeaheadCheckboxes {...props} />);
     expect(component).toMatchSnapshot('basic');
@@ -18,8 +18,8 @@ describe('TypeaheadCheckboxes', () => {
     render(
       <TypeaheadCheckboxes
         options={[
-          { value: 'alpha', label: 'Alpha' },
-          { value: 'beta', label: 'Beta' }
+          { value: 'alpha', children: 'Alpha' },
+          { value: 'beta', children: 'Beta' }
         ]}
         selectedOptions={['alpha', 'beta']}
         onChange={mockOnChange}
@@ -38,8 +38,8 @@ describe('TypeaheadCheckboxes', () => {
     render(
       <TypeaheadCheckboxes
         options={[
-          { value: 'alpha', label: 'Alpha' },
-          { value: 'beta', label: 'Beta' }
+          { value: 'alpha', children: 'Alpha' },
+          { value: 'beta', children: 'Beta' }
         ]}
         selectedOptions={[]}
         onChange={onChange}
@@ -62,9 +62,9 @@ describe('TypeaheadCheckboxes', () => {
   it('should filter options, select multiple, and call onChange twice (controlled)', async () => {
     const user = userEvent.setup();
     const options = [
-      { value: 'alpha', label: 'Alpha' },
-      { value: 'beta', label: 'Beta' },
-      { value: 'gamma', label: 'Gamma' }
+      { value: 'alpha', children: 'Alpha' },
+      { value: 'beta', children: 'Beta' },
+      { value: 'gamma', children: 'Gamma' }
     ];
 
     /**
@@ -103,8 +103,8 @@ describe('TypeaheadCheckboxes', () => {
     render(
       <TypeaheadCheckboxes
         options={[
-          { value: 'alpha', label: 'Alpha' },
-          { value: 'beta', label: 'Beta' }
+          { value: 'alpha', children: 'Alpha' },
+          { value: 'beta', children: 'Beta' }
         ]}
         selectedOptions={[]}
       />

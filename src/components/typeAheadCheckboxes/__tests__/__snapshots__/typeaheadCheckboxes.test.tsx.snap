@@ -18,7 +18,6 @@ exports[`TypeaheadCheckboxes should render a basic component: basic 1`] = `
       id="select-multi-typeahead-ipsum"
       isFocused={false}
       isSelected={false}
-      label="Lorem"
       value="ipsum"
     >
       Lorem

@@ -15,10 +15,12 @@ import {
   FormGroup,
   HelperText,
   HelperTextItem,
-  Modal,
-  ModalVariant,
   TextArea,
-  TextInput
+  TextInput,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalVariant
 } from '@patternfly/react-core';
 import { SimpleDropdown } from '../../components/simpleDropdown/simpleDropdown';
 import { TypeaheadCheckboxes } from '../../components/typeAheadCheckboxes/typeaheadCheckboxes';
@@ -369,13 +371,11 @@ const AddSourceModal: React.FC<AddSourceModalProps> = ({
   onClose = () => {},
   onSubmit = () => {}
 }) => (
-  <Modal
-    variant={ModalVariant.small}
-    title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`}
-    isOpen={isOpen}
-    onClose={() => onClose()}
-  >
-    <SourceForm source={source} sourceType={sourceType} onClose={onClose} onSubmit={onSubmit} />
+  <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onClose()}>
+    <ModalHeader title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`} />
+    <ModalBody>
+      <SourceForm source={source} sourceType={sourceType} onClose={onClose} onSubmit={onSubmit} />
+    </ModalBody>
   </Modal>
 );
 
