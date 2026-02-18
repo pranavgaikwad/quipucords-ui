@@ -325,7 +325,7 @@ const CredentialsListView: React.FunctionComponent = () => {
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
       <Modal
         variant={ModalVariant.small}
-        titleText={t('form-dialog.label', { context: 'sources' })}
+        title={t('form-dialog.label', { context: 'sources' })}
         isOpen={sourcesSelected.length > 0}
         onClose={() => setSourcesSelected([])}
         actions={[
@@ -351,7 +351,7 @@ const CredentialsListView: React.FunctionComponent = () => {
       </Modal>
       <Modal
         variant={ModalVariant.small}
-        titleText={t('form-dialog.confirmation', { context: 'title_delete-credential' })}
+        title={t('form-dialog.confirmation', { context: 'title_delete-credential' })}
         isOpen={pendingDeleteCredential !== undefined}
         onClose={() => setPendingDeleteCredential(undefined)}
         actions={[

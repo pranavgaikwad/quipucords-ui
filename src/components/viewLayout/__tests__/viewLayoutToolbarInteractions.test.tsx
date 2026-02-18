@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import React, { act } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 jest.mock('../../../hooks/useStatusApi', () => ({
   useStatusApi: () => ({
@@ -47,7 +47,11 @@ describe('ViewToolbar interactions', () => {
       render(<ViewToolbar {...props} />);
     });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    await user.click(document.querySelector('button[data-ouia-component-id="help_menu_toggle"]')!);
+    const helpBtn = document.querySelector('button[data-ouia-component-id="help_menu_toggle"]')!;
+    await user.click(helpBtn);
+    await waitFor(() => {
+      expect(screen.getByText(/About/)).toBeInTheDocument();
+    });
     await user.click(screen.getByText(/About/));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close Dialog' }));
@@ -65,7 +69,11 @@ describe('ViewToolbar interactions', () => {
     await act(async () => {
       render(<ViewToolbar {...props} />);
     });
-    await user.click(document.querySelector('button[data-ouia-component-id="user_dropdown_button"]')!);
+    const userBtn = document.querySelector('button[data-ouia-component-id="user_dropdown_button"]')!;
+    await user.click(userBtn);
+    await waitFor(() => {
+      expect(screen.getByText(/Logout/)).toBeInTheDocument();
+    });
     await user.click(screen.getByText(/Logout/));
     expect(mockLogout).toHaveBeenCalledTimes(1);
   });

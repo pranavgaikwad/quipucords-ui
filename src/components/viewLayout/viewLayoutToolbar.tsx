@@ -118,7 +118,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
               </ToolbarItem>
               <ToolbarItem>
                 <Dropdown
-                  popperProps={{ position: 'right' }}
+                  popperProps={{ position: 'right', appendTo: 'inline' }}
                   onSelect={onHelpSelect}
                   onOpenChange={(isOpen: boolean) => setHelpOpen(isOpen)}
                   isOpen={helpOpen}
@@ -130,7 +130,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                       icon={<QuestionCircleIcon />}
                       onClick={() => setHelpOpen(prev => !prev)}
                       isExpanded={helpOpen}
-                      data-ouia-component-id="help_menu_toggle"
+                      ouiaId="help_menu_toggle"
                     />
                   )}
                 >
@@ -143,7 +143,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
             <ToolbarItem visibility={{ default: 'visible', lg: 'hidden' }}>
               <Dropdown
                 isPlain
-                popperProps={{ position: 'right' }}
+                popperProps={{ position: 'right', appendTo: 'inline' }}
                 onSelect={onUserDropdownSelect}
                 onOpenChange={(isOpen: boolean) => setKebabDropdownOpen(isOpen)}
                 isOpen={kebabDropdownOpen}
@@ -156,7 +156,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     onClick={() => setKebabDropdownOpen(prev => !prev)}
                     isExpanded={kebabDropdownOpen}
                     style={{ width: 'auto' }}
-                    data-ouia-component-id="user_dropdown_button"
+                    ouiaId="kebab_dropdown_button"
                   />
                 )}
               >
@@ -168,6 +168,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
           </ToolbarGroup>
           <ToolbarItem visibility={{ default: 'hidden', lg: 'visible' }}>
             <Dropdown
+              popperProps={{ appendTo: 'inline' }}
               onSelect={onUserDropdownSelect}
               onOpenChange={(isOpen: boolean) => setUserDropdownOpen(isOpen)}
               isOpen={userDropdownOpen}
@@ -178,7 +179,7 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   variant="plain"
                   onClick={() => setUserDropdownOpen(prev => !prev)}
                   isExpanded={userDropdownOpen}
-                  data-ouia-component-id="user_dropdown_button"
+                  ouiaId="user_dropdown_button"
                 >
                   <div className="quipucords-toolbar__user-dropdown">
                     <span className="pf-v6-c-avatar" />

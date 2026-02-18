@@ -89,7 +89,7 @@ const ShowAggregateReportModal: React.FC<ShowAggregateReportModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      titleText={t('modal.title', { context: 'scan-summary' })}
+      title={t('modal.title', { context: 'scan-summary' })}
       isOpen={isOpen}
       onClose={() => onClose()}
       {...(actions && { actions })}

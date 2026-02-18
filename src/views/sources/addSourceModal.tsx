@@ -373,7 +373,7 @@ const AddSourceModal: React.FC<AddSourceModalProps> = ({
 }) => (
   <Modal
     variant={ModalVariant.small}
-    titleText={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`}
+    title={(source && `Edit Source: ${source.name || ''}`) || `Add Source: ${sourceType || ''}`}
     isOpen={isOpen}
     onClose={() => onClose()}
   >
