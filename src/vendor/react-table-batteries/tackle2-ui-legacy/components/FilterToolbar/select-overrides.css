@@ -1,4 +1,2 @@
-.pf-v5-c-select.isScrollable .pf-v5-c-select__menu {
-  max-height: 60vh;
-  overflow-y: auto;
-}
+/* Select overrides CSS - updated for PF6 composable Select */
+/* The old pf-v5-c-select overrides are no longer needed with PF6's Select component */

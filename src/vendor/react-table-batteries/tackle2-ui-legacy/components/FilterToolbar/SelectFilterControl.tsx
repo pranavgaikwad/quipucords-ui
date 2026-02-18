@@ -1,7 +1,12 @@
 import * as React from 'react';
-import { ToolbarFilter } from '@patternfly/react-core';
-import { Select, SelectOption, SelectOptionObject } from '@patternfly/react-core/deprecated';
-import { css } from '@patternfly/react-styles';
+import {
+  MenuToggle,
+  MenuToggleElement,
+  Select,
+  SelectList,
+  SelectOption,
+  ToolbarFilter
+} from '@patternfly/react-core';
 import { FilterControlProps } from './FilterControl';
 import { SelectFilterCategory, OptionPropsWithKey } from './FilterToolbar';
 
@@ -20,39 +25,46 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
   isScrollable = false,
   id
 }: React.PropsWithChildren<SelectFilterControlProps<TItem, TFilterCategoryKey>>): JSX.Element | null => {
-  const [isFilterDropdownOpen, setIsFilterDropdownOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false);
+  const toggleRef = React.useRef<MenuToggleElement>(null);
 
-  const getOptionKeyFromOptionValue = (optionValue: string | SelectOptionObject) =>
-    category.selectOptions.find(optionProps => optionProps.value === optionValue)?.key;
+  const getDisplayValue = (option: OptionPropsWithKey) => option.label || option.value;
 
-  const getChipFromOptionValue = (optionValue: string | SelectOptionObject | undefined) =>
-    optionValue ? optionValue.toString() : '';
+  const getOptionKeyFromDisplayValue = (displayValue: string) =>
+    category.selectOptions.find(opt => getDisplayValue(opt) === displayValue)?.key;
 
-  const getOptionKeyFromChip = (chip: string) =>
-    category.selectOptions.find(optionProps => optionProps.value.toString() === chip)?.key;
+  const getDisplayValueFromKey = (key: string) => {
+    const opt = category.selectOptions.find(o => o.key === key);
+    return opt ? getDisplayValue(opt) : '';
+  };
 
-  const getOptionValueFromOptionKey = (optionKey: string) =>
-    category.selectOptions.find(optionProps => optionProps.key === optionKey)?.value;
-
-  const onFilterSelect = (value: string | SelectOptionObject) => {
-    const optionKey = getOptionKeyFromOptionValue(value);
+  const onFilterSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value: string | number | undefined) => {
+    const optionKey = category.selectOptions.find(opt => opt.value === value)?.key;
     setFilterValue(optionKey ? [optionKey] : null);
-    setIsFilterDropdownOpen(false);
+    setIsOpen(false);
   };
 
   const onFilterClear = (chip: string) => {
-    const optionKey = getOptionKeyFromChip(chip);
+    const optionKey = getOptionKeyFromDisplayValue(chip);
     const newValue = filterValue ? filterValue.filter(val => val !== optionKey) : [];
     setFilterValue(newValue.length > 0 ? newValue : null);
   };
 
-  // Select expects "selections" to be an array of the "value" props from the relevant optionProps
-  const selections = filterValue ? filterValue.map(getOptionValueFromOptionKey) : null;
+  const chips = filterValue ? filterValue.map(getDisplayValueFromKey).filter(Boolean) : [];
 
-  const chips = selections ? selections.map(getChipFromOptionValue) : [];
+  const selectedDisplayValue = filterValue?.[0] ? getDisplayValueFromKey(filterValue[0]) : undefined;
 
-  const renderSelectOptions = (options: OptionPropsWithKey[]) =>
-    options.map(optionProps => <SelectOption {...optionProps} key={optionProps.key} />);
+  const toggle = (toggleRefCb: React.Ref<MenuToggleElement>) => (
+    <MenuToggle
+      ref={toggleRefCb}
+      onClick={() => setIsOpen(!isOpen)}
+      isExpanded={isOpen}
+      isDisabled={isDisabled || category.selectOptions.length === 0}
+      isFullWidth
+    >
+      {selectedDisplayValue || 'Any'}
+    </MenuToggle>
+  );
 
   return (
     <ToolbarFilter
@@ -63,17 +75,24 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
       showToolbarItem={showToolbarItem}
     >
       <Select
-        className={css(isScrollable && 'isScrollable')}
         aria-label={category.title}
-        toggleId={`${id}-${category.key}-filter-value-select`}
-        onToggle={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
-        selections={selections || []}
-        onSelect={(_, value) => onFilterSelect(value)}
-        isOpen={isFilterDropdownOpen}
-        placeholderText="Any"
-        isDisabled={isDisabled || category.selectOptions.length === 0}
+        toggle={toggle}
+        onSelect={onFilterSelect}
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        selected={filterValue?.[0] ? category.selectOptions.find(o => o.key === filterValue[0])?.value : undefined}
+        isScrollable={isScrollable}
       >
-        {renderSelectOptions(category.selectOptions)}
+        <SelectList>
+          {category.selectOptions.map(option => (
+            <SelectOption
+              key={option.key}
+              value={option.value}
+            >
+              {getDisplayValue(option)}
+            </SelectOption>
+          ))}
+        </SelectList>
       </Select>
     </ToolbarFilter>
   );
