@@ -18,13 +18,13 @@ exports[`ContextIcon Should render icon error 1`] = `<UnknownIcon />`;
 
 exports[`ContextIcon Should render icon failed 1`] = `
 <ExclamationCircleIcon
-  color="#BC11E0"
+  color="#731f00"
 />
 `;
 
 exports[`ContextIcon Should render icon idCard 1`] = `
 <IdCardIcon
-  color="#BC11E0"
+  color="#f2f2f2"
 />
 `;
 
@@ -56,7 +56,7 @@ exports[`ContextIcon Should render icon sources 1`] = `<CrosshairsIcon />`;
 
 exports[`ContextIcon Should render icon success 1`] = `
 <CheckCircleIcon
-  color="#BC11E0"
+  color="#204d00"
 />
 `;
 
@@ -66,7 +66,7 @@ exports[`ContextIcon Should render icon unknown 1`] = `<UnknownIcon />`;
 
 exports[`ContextIcon Should render icon unreachable 1`] = `
 <DisconnectedIcon
-  color="#BC11E0"
+  color="#731f00"
 />
 `;
 
@@ -76,6 +76,6 @@ exports[`ContextIcon Should render icon vcenter 1`] = `<PficonVcenterIcon />`;
 
 exports[`ContextIcon Should render icon warning 1`] = `
 <ExclamationTriangleIcon
-  color="#BC11E0"
+  color="#73480b"
 />
 `;
