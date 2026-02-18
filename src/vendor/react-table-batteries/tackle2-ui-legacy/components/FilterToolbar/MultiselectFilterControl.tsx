@@ -65,7 +65,7 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
     setFilterValue(newValue.length > 0 ? newValue : null);
   };
 
-  const chips = filterValue ? filterValue.map(getDisplayValueFromKey).filter(Boolean) : [];
+  const labels = filterValue ? filterValue.map(getDisplayValueFromKey).filter(Boolean) : [];
 
   const filteredOptions = category.selectOptions.filter(opt => {
     if (!inputValue) return true;
@@ -115,7 +115,7 @@ export const MultiselectFilterControl = <TItem, TFilterCategoryKey extends strin
   return (
     <ToolbarFilter
       id={`${id}-filter-control-${category.key}`}
-      labels={chips}
+      labels={labels}
       deleteLabel={(_, chip) => onFilterClear(chip as string)}
       categoryName={category.title}
       showToolbarItem={showToolbarItem}

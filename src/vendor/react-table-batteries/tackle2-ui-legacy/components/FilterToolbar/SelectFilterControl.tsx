@@ -50,7 +50,7 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
     setFilterValue(newValue.length > 0 ? newValue : null);
   };
 
-  const chips = filterValue ? filterValue.map(getDisplayValueFromKey).filter(Boolean) : [];
+  const labels = filterValue ? filterValue.map(getDisplayValueFromKey).filter(Boolean) : [];
 
   const selectedDisplayValue = filterValue?.[0] ? getDisplayValueFromKey(filterValue[0]) : undefined;
 
@@ -69,7 +69,7 @@ export const SelectFilterControl = <TItem, TFilterCategoryKey extends string>({
   return (
     <ToolbarFilter
       id={`${id}-filter-control-${category.key}`}
-      labels={chips}
+      labels={labels}
       deleteLabel={(_, chip) => onFilterClear(chip as string)}
       categoryName={category.title}
       showToolbarItem={showToolbarItem}
