@@ -363,7 +363,7 @@ const AddCredentialModal: React.FC<AddCredentialModalProps> = ({
 }) => (
   <Modal
     variant={ModalVariant.small}
-    title={(credential && `Edit credential: ${credential.name || ''}`) || `Add credential: ${credentialType || ''}`}
+    titleText={(credential && `Edit credential: ${credential.name || ''}`) || `Add credential: ${credentialType || ''}`}
     isOpen={isOpen}
     onClose={() => onClose()}
   >

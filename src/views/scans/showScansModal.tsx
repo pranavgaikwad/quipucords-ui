@@ -106,7 +106,7 @@ const ShowScansModal: React.FC<ShowScansModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.medium}
-      title={t('view.label', { context: 'scans-names', name: scan?.name })}
+      titleText={t('view.label', { context: 'scans-names', name: scan?.name })}
       isOpen={isOpen}
       onClose={() => onClose()}
       {...(actions && { actions })}

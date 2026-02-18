@@ -72,7 +72,7 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
   };
 
   return (
-    <Modal variant={ModalVariant.small} title="Scan" isOpen={isOpen} onClose={() => onCloseModal()}>
+    <Modal variant={ModalVariant.small} titleText="Scan" isOpen={isOpen} onClose={() => onCloseModal()}>
       <FormContextProvider
         initialValues={{
           'scan-sources': sources?.map(s => s.name).join(', ') || '',
@@ -96,7 +96,7 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
               />
             </FormGroup>
             <FormGroup label="Sources" isRequired fieldId="scan-sources">
-              <TextArea value={getValue('scan-sources')} isDisabled isRequired id="scan-sources" name="scan-sources" />
+              <TextArea value={getValue('scan-sources')} disabled isRequired id="scan-sources" name="scan-sources" />
             </FormGroup>
             <FormGroup label="Maximum concurrent scans" fieldId="scan-max-concurrent">
               <NumberInput

@@ -49,7 +49,7 @@ const ShowConnectionsModal: React.FC<ShowConnectionsModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      title={source?.name}
+      titleText={source?.name}
       isOpen={isOpen}
       onClose={() => {
         setExpanded([]);

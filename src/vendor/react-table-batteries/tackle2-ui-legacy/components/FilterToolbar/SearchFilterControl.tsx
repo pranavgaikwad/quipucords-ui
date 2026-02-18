@@ -56,7 +56,7 @@ export const SearchFilterControl = <TItem, TFilterCategoryKey extends string>({
           isDisabled={isDisabled}
         />
         <Button icon={<SearchIcon />}
-          variant={ButtonVariant.control}
+          variant={ButtonVariant.plain}
           id={`${id}-search-button`}
           aria-label="search button for search input"
           onClick={onFilterSubmit}

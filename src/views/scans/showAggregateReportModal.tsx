@@ -89,12 +89,12 @@ const ShowAggregateReportModal: React.FC<ShowAggregateReportModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      title={t('modal.title', { context: 'scan-summary' })}
+      titleText={t('modal.title', { context: 'scan-summary' })}
       isOpen={isOpen}
       onClose={() => onClose()}
       {...(actions && { actions })}
     >
-      <Title className="pf-v5-u-mb-lg" headingLevel="h2" size="md">
+      <Title className="pf-v6-u-mb-lg" headingLevel="h2" size="md">
         {t('modal.subtitle', { context: 'scan-id', value: report?.id })}
       </Title>
       <DescriptionList isHorizontal isFluid isCompact>

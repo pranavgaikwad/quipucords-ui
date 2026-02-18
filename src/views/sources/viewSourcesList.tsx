@@ -417,7 +417,7 @@ const SourcesListView: React.FunctionComponent = () => {
       <Pagination variant="bottom" widgetId="server-paginated-example-pagination" />
       <Modal
         variant={ModalVariant.small}
-        title={t('view.label', { context: 'credentials' })}
+        titleText={t('view.label', { context: 'credentials' })}
         isOpen={credentialsSelected.length > 0}
         onClose={() => setCredentialsSelected([])}
         actions={[
@@ -449,7 +449,7 @@ const SourcesListView: React.FunctionComponent = () => {
       />
       <Modal
         variant={ModalVariant.small}
-        title={t('form-dialog.confirmation', { context: 'title_delete-source' })}
+        titleText={t('form-dialog.confirmation', { context: 'title_delete-source' })}
         isOpen={pendingDeleteSource !== undefined}
         onClose={() => setPendingDeleteSource(undefined)}
         actions={[
