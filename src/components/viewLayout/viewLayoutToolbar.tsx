@@ -127,12 +127,11 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                       aria-label="Toggle"
                       ref={toggleRef}
                       variant="plain"
+                      icon={<QuestionCircleIcon />}
                       onClick={() => setHelpOpen(prev => !prev)}
                       isExpanded={helpOpen}
                       data-ouia-component-id="help_menu_toggle"
-                    >
-                      <QuestionCircleIcon />
-                    </MenuToggle>
+                    />
                   )}
                 >
                   <DropdownItem onClick={onAbout} value="about">
@@ -153,13 +152,12 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     aria-label="Toggle"
                     ref={toggleRef}
                     variant="plain"
+                    icon={<EllipsisVIcon />}
                     onClick={() => setKebabDropdownOpen(prev => !prev)}
                     isExpanded={kebabDropdownOpen}
                     style={{ width: 'auto' }}
                     data-ouia-component-id="user_dropdown_button"
-                  >
-                    <EllipsisVIcon />
-                  </MenuToggle>
+                  />
                 )}
               >
                 <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">

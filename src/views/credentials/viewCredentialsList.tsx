@@ -282,7 +282,7 @@ const CredentialsListView: React.FunctionComponent = () => {
                 <Td columnKey="auth_type">{helpers.getAuthType(credential)}</Td>
                 <Td columnKey="sources">
                   <Button
-                    variant={ButtonVariant.link}
+                    variant={ButtonVariant.plain}
                     onClick={() => {
                       if (credential.sources && credential.sources.length > 0) {
                         setSourcesSelected(credential.sources);

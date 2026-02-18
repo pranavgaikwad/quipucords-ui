@@ -304,7 +304,7 @@ const SourcesListView: React.FunctionComponent = () => {
   const renderConnection = (source: SourceType) => {
     if (!sourceHasConnection(source)) {
       return (
-        <Button variant={ButtonVariant.link} isDisabled={true}>
+        <Button variant={ButtonVariant.plain} isDisabled={true}>
           <ContextIcon symbol="off" /> {t('table.label_status_not_started', { context: 'sources' })}
         </Button>
       );
@@ -318,7 +318,7 @@ const SourcesListView: React.FunctionComponent = () => {
     const statusString = t(`table.label_status_${source.connection.status}`, { context: 'sources' });
     return (
       <Button
-        variant={ButtonVariant.link}
+        variant={ButtonVariant.plain}
         onClick={() => {
           showConnections(source)
             .then(success => setConnectionsData(success))
@@ -373,7 +373,7 @@ const SourcesListView: React.FunctionComponent = () => {
                 <Td columnKey="type">{getTranslatedSourceTypeLabel(source.source_type)}</Td>
                 <Td columnKey="credentials">
                   <Button
-                    variant={ButtonVariant.link}
+                    variant={ButtonVariant.plain}
                     onClick={() => {
                       setCredentialsSelected(source.credentials);
                     }}
@@ -384,7 +384,7 @@ const SourcesListView: React.FunctionComponent = () => {
                 <Td isActionCell columnKey="scan">
                   <Button
                     isDisabled={source.connection?.status === 'pending'}
-                    variant={ButtonVariant.link}
+                    variant={ButtonVariant.plain}
                     onClick={() => onScanSource(source)}
                     ouiaId="scan_button"
                   >

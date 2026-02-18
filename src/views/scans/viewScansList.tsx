@@ -170,7 +170,7 @@ const ScansListView: React.FunctionComponent = () => {
 
   const renderConnection = (scan: Scan) => (
     <Button
-      variant={ButtonVariant.link}
+      variant={ButtonVariant.plain}
       isDisabled={!scan.most_recent}
       onClick={() => {
         setScanSelected(scan);
@@ -231,7 +231,7 @@ const ScansListView: React.FunctionComponent = () => {
                 <Td columnKey="most_recent">{renderConnection(scan)}</Td>
                 <Td columnKey="sources">
                   <Button
-                    variant={ButtonVariant.link}
+                    variant={ButtonVariant.plain}
                     onClick={() => {
                       setScanSelectedForSources(scan);
                     }}

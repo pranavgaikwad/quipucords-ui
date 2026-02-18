@@ -45,12 +45,11 @@ const ActionMenu = <T,>({ item, actions, popperProps }: ActionMenuProps<T>) => {
           ref={toggleRef}
           aria-label="Action Menu Toggle"
           variant="plain"
+          icon={<EllipsisVIcon />}
           onClick={() => setIsOpen(prev => !prev)}
           isExpanded={isOpen}
           data-ouia-component-id="action_menu_toggle"
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+        />
       )}
       shouldFocusToggleOnSelect
     >
