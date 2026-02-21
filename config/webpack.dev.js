@@ -25,7 +25,8 @@ module.exports = ({
         {
           context: ['/api'],
           target: `${PROTOCOL}://${HOST}:${MOCK_PORT}`,
-          secure: false
+          secure: false,
+          pathRewrite: { '^/api/v2': '/api/v1' }
         }
       ]
     }

@@ -28,12 +28,10 @@ import {
   UnknownIcon,
   UserIcon
 } from '@patternfly/react-icons';
-import {
-  global_Color_dark_100 as gray,
-  global_success_color_100 as green,
-  global_warning_color_100 as yellow,
-  global_danger_color_100 as red
-} from '@patternfly/react-tokens';
+import { t_global_icon_color_100 as gray } from '@patternfly/react-tokens/dist/js/t_global_icon_color_100';
+import { t_global_icon_color_status_danger_default as red } from '@patternfly/react-tokens/dist/js/t_global_icon_color_status_danger_default';
+import { t_global_icon_color_status_success_default as green } from '@patternfly/react-tokens/dist/js/t_global_icon_color_status_success_default';
+import { t_global_icon_color_status_warning_default as yellow } from '@patternfly/react-tokens/dist/js/t_global_icon_color_status_warning_default';
 
 /**
  * Context icon colors, for consistency

@@ -1,0 +1,31 @@
+/**
+ * Apply dark background to masthead and sidebar to match PF5 default behavior.
+ * In PF5, these components were dark by default. In PF6, we explicitly set
+ * the dark token values for the secondary background color on these elements.
+ *
+ * Dark secondary background = --pf-t--color--gray--95 = #151515
+ * Dark primary background = --pf-t--color--gray--80 = #292929
+ *
+ * We use :where() with higher specificity to override PF vendor CSS that loads after app.bundle.css.
+ */
+
+/* Use double class specificity to override PF vendor CSS */
+.pf-v6-c-masthead.pf-v6-c-masthead {
+  --pf-v6-c-masthead--BackgroundColor: #151515;
+  color: #ffffff;
+}
+
+.pf-v6-c-page__sidebar.pf-v6-c-page__sidebar {
+  /* #212427 matches PF5's default dark sidebar background color */
+  --pf-v6-c-page__sidebar--BackgroundColor: #212427;
+}
+
+/* In dark theme, make html and body dark so modal backdrops render correctly.
+   The backdrop is appended to document.body. In PF6 with dark theme,
+   the page component is dark but the html/body elements inherit their default
+   background from the browser (white). Setting both html and body to dark
+   ensures rgba(21,21,21,0.8) backdrop composites correctly to near-black. */
+.pf-v6-theme-dark body,
+.pf-v6-theme-dark {
+  background-color: #151515;
+}
