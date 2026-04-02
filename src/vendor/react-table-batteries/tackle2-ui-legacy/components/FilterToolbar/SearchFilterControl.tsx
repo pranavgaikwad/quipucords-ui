@@ -33,8 +33,6 @@ export const SearchFilterControl = <TItem, TFilterCategoryKey extends string>({
   const inputId = `${id}-${category.key}-input`;
   return (
     <ToolbarFilter
-      chips={filterValue || []}
-      deleteChip={() => setFilterValue([])}
       categoryName={category.title}
       showToolbarItem={showToolbarItem}
     >

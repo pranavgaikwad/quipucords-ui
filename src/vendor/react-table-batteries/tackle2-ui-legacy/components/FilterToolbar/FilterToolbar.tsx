@@ -5,6 +5,7 @@ import {
   DropdownGroup,
   DropdownList,
   MenuToggle,
+  MenuToggleAction,
   ToolbarToggleGroup,
   ToolbarItem
 } from '@patternfly/react-core';
@@ -133,15 +134,19 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
         </DropdownGroup>
       ));
     } else {
-      return filterCategories.map(category => (
-        <DropdownItem
-          id={`filter-category-${category.key}`}
-          key={category.key}
-          onClick={() => onCategorySelect(category)}
-        >
-          {category.title}
-        </DropdownItem>
-      ));
+      return (
+        <DropdownList>
+          {filterCategories.map(category => (
+            <DropdownItem
+              id={`filter-category-${category.key}`}
+              key={category.key}
+              onClick={() => onCategorySelect(category)}
+            >
+              {category.title}
+            </DropdownItem>
+          ))}
+        </DropdownList>
+      );
     }
   };
 
@@ -164,7 +169,9 @@ export const FilterToolbar = <TItem, TFilterCategoryKey extends string>({
                   onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
                   isDisabled={isDisabled}
                 >
-                  <FilterIcon /> {currentFilterCategory?.title}
+                  <MenuToggleAction>
+                    <FilterIcon /> {currentFilterCategory?.title}
+                  </MenuToggleAction>
                 </MenuToggle>
               )}
               isOpen={isCategoryDropdownOpen}

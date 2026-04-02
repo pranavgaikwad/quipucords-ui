@@ -9,6 +9,8 @@ import React, { useEffect, useState } from 'react';
 import {
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
+  DropdownList,
   Icon,
   MenuToggle,
   ToggleGroup,
@@ -50,9 +52,9 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
     const htmlElement = document.getElementsByTagName('html')[0];
     if (htmlElement) {
       if (isDark) {
-        htmlElement.classList.add('pf-v5-theme-dark');
+        htmlElement.classList.add('pf-theme-dark');
       } else {
-        htmlElement.classList.remove('pf-v5-theme-dark');
+        htmlElement.classList.remove('pf-theme-dark');
       }
     }
   };
@@ -64,14 +66,14 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
 
   const onHelpSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    _value: string | number | undefined
+    _value: DropdownItemProps['value']
   ) => {
     setHelpOpen(false);
   };
 
   const onUserDropdownSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    _value: string | number | undefined
+    _value: DropdownItemProps['value']
   ) => {
     setUserDropdownOpen(false);
   };
@@ -135,9 +137,11 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                     </MenuToggle>
                   )}
                 >
-                  <DropdownItem onClick={onAbout} value="about">
-                    About
-                  </DropdownItem>
+                  <DropdownList>
+                    <DropdownItem onClick={onAbout} value="about">
+                      About
+                    </DropdownItem>
+                  </DropdownList>
                 </Dropdown>
               </ToolbarItem>
             </ToolbarGroup>
@@ -162,9 +166,11 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                   </MenuToggle>
                 )}
               >
-                <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
-                  Logout
-                </DropdownItem>
+                <DropdownList>
+                  <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
+                    Logout
+                  </DropdownItem>
+                </DropdownList>
               </Dropdown>
             </ToolbarItem>
           </ToolbarGroup>
@@ -189,9 +195,11 @@ const AppToolbar: React.FC<AppToolbarProps> = ({ useLogout = useLogoutApi, useUs
                 </MenuToggle>
               )}
             >
-              <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
-                Logout
-              </DropdownItem>
+              <DropdownList>
+                <DropdownItem value="logout" onClick={onLogout} data-ouia-component-id="logout">
+                  Logout
+                </DropdownItem>
+              </DropdownList>
             </Dropdown>
           </ToolbarItem>
         </ToolbarContent>

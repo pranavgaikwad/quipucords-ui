@@ -34,7 +34,9 @@ export const useTdWithBatteries = <
             {...propHelpers.getTdProps({ columnKey })}
             innerRef={ref as React.MutableRefObject<HTMLTableCellElement>}
             {...props}
-          />
+          >
+            {props.children}
+          </Td>
         )
       ),
     [expansion.isEnabled, expansion.variant, expansion.expandedCells, idProperty, numRenderedColumns]

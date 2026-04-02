@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bullseye, Spinner } from '@patternfly/react-core';
-import { Tbody, Tr, Td } from '@patternfly/react-table';
+import { Tbody, Tr, Td, ExpandableRowContent } from '@patternfly/react-table';
 import { StateError } from './StateError';
 import { StateNoData } from './StateNoData';
 
@@ -28,9 +28,11 @@ export const ConditionalTableBody: React.FC<ConditionalTableBodyProps> = ({
       <Tbody>
         <Tr>
           <Td colSpan={numRenderedColumns}>
-            <Bullseye>
-              <Spinner size="xl" />
-            </Bullseye>
+            <ExpandableRowContent>
+              <Bullseye>
+                <Spinner size="xl" />
+              </Bullseye>
+            </ExpandableRowContent>
           </Td>
         </Tr>
       </Tbody>
@@ -38,7 +40,9 @@ export const ConditionalTableBody: React.FC<ConditionalTableBodyProps> = ({
       <Tbody aria-label="Table error">
         <Tr>
           <Td colSpan={numRenderedColumns}>
-            <Bullseye>{errorEmptyState || <StateError />}</Bullseye>
+            <ExpandableRowContent>
+              <Bullseye>{errorEmptyState || <StateError />}</Bullseye>
+            </ExpandableRowContent>
           </Td>
         </Tr>
       </Tbody>
@@ -46,7 +50,9 @@ export const ConditionalTableBody: React.FC<ConditionalTableBodyProps> = ({
       <Tbody aria-label="Table error">
         <Tr>
           <Td colSpan={numRenderedColumns}>
-            <Bullseye>{noDataEmptyState || <StateNoData />}</Bullseye>
+            <ExpandableRowContent>
+              <Bullseye>{noDataEmptyState || <StateNoData />}</Bullseye>
+            </ExpandableRowContent>
           </Td>
         </Tr>
       </Tbody>

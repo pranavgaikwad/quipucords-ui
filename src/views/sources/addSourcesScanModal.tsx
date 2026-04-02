@@ -12,8 +12,11 @@ import {
   Form,
   FormContextProvider,
   FormGroup,
+  FormHelperText,
   HelperText,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   NumberInput,
   TextArea,
@@ -70,7 +73,9 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
   };
 
   return (
-    <Modal variant={ModalVariant.small} title="Scan" isOpen={isOpen} onClose={() => onCloseModal()}>
+    <Modal variant={ModalVariant.small} isOpen={isOpen} onClose={() => onCloseModal()}>
+      <ModalHeader title="Scan" />
+      <ModalBody>
       <FormContextProvider
         initialValues={{
           'scan-sources': sources?.map(s => s.name).join(', ') || '',
@@ -149,7 +154,7 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
                   name="scan-alt-scan"
                   data-ouia-component-id="scan_alt_dirs"
                 />
-                <HelperText>Default: directories are /./opt./app./home/usr</HelperText>
+                <FormHelperText><HelperText>Default: directories are /./opt./app./home/usr</HelperText></FormHelperText>
               </FormGroup>
             )}
             <ActionGroup>
@@ -163,6 +168,7 @@ const AddSourcesScanModal: React.FC<AddSourcesScanModalProps> = ({
           </Form>
         )}
       </FormContextProvider>
+      </ModalBody>
     </Modal>
   );
 };

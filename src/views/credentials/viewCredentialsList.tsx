@@ -425,16 +425,15 @@ const CredentialsListView: React.FunctionComponent = () => {
             onTimeout={() => id && removeAlert(id)}
             variant={AlertVariant[variant || 'info']}
             title={title}
-            actionClose={
-              <AlertActionCloseButton
-                title={title as string}
-                variantLabel={`${variant} alert`}
-                onClose={() => id && removeAlert(id)}
-              />
-            }
             id={id}
             key={id || getUniqueId()}
-          />
+          >
+            <AlertActionCloseButton
+              title={title as string}
+              variantLabel={`${variant} alert`}
+              onClose={() => id && removeAlert(id)}
+            />
+          </Alert>
         ))}
       </AlertGroup>
     </PageSection>

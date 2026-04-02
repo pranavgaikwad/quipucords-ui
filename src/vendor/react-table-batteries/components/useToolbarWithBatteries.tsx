@@ -1,5 +1,5 @@
 import React from 'react';
-import { Toolbar, ToolbarProps } from '@patternfly/react-core';
+import { Toolbar, ToolbarContent, ToolbarProps } from '@patternfly/react-core';
 import { useDeepCompareMemo } from 'use-deep-compare';
 import { TableBatteries } from '../types';
 
@@ -19,7 +19,7 @@ export const useToolbarWithBatteries = <
 ): React.FC<Omit<ToolbarProps, 'ref'>> => {
   const { propHelpers } = batteries;
   return useDeepCompareMemo(
-    () => props => <Toolbar {...propHelpers.toolbarProps} {...props} />,
+    () => ({ children, ...props }) => <Toolbar {...propHelpers.toolbarProps} {...props}><ToolbarContent>{children}</ToolbarContent></Toolbar>,
     [propHelpers.toolbarProps]
   );
 };

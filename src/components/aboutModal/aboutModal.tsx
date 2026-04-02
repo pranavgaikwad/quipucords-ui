@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AboutModal as PfAboutModal, TextContent, TextList, TextListItem } from '@patternfly/react-core';
+import { AboutModal as PfAboutModal } from '@patternfly/react-core';
 import { detect } from 'detect-browser';
 import moment from 'moment/moment';
 import { helpers } from '../../helpers';
@@ -57,54 +57,54 @@ const AboutModal: React.FC<AboutModalProps> = ({
       onClose={() => onClose()}
       trademark={t('about.copyright', { year: currentYear })}
     >
-      <TextContent className={loadingClassName}>
-        <TextList component="dl">
+      <div className={loadingClassName}>
+        <dl>
           {userName && (
             <React.Fragment>
-              <TextListItem component="dt">{t('about.username')}</TextListItem>
-              <TextListItem component="dd">{userName}</TextListItem>
+              <dt>{t('about.username')}</dt>
+              <dd>{userName}</dd>
             </React.Fragment>
           )}
           {browser && (
             <React.Fragment>
-              <TextListItem component="dt">{t('about.browser-version')}</TextListItem>
-              <TextListItem component="dd">{`${browser.name} ${browser.version}`}</TextListItem>
+              <dt>{t('about.browser-version')}</dt>
+              <dd>{`${browser.name} ${browser.version}`}</dd>
             </React.Fragment>
           )}
           {browser && (
             <React.Fragment>
-              <TextListItem component="dt">{t('about.browser-os')}</TextListItem>
-              <TextListItem component="dd">{browser.os || ''}</TextListItem>
+              <dt>{t('about.browser-os')}</dt>
+              <dd>{browser.os || ''}</dd>
             </React.Fragment>
           )}
           {uiVersion && (
             <React.Fragment>
-              <TextListItem component="dt">{t('about.ui-version')}</TextListItem>
-              <TextListItem component="dd">{uiVersion}</TextListItem>
+              <dt>{t('about.ui-version')}</dt>
+              <dd>{uiVersion}</dd>
             </React.Fragment>
           )}
           {stats?.server_version && (
             <React.Fragment>
-              <TextListItem className={loadingClassName} component="dt">
+              <dt className={loadingClassName}>
                 {t('about.server-version')}
-              </TextListItem>
-              <TextListItem className={loadingClassName} component="dd">
+              </dt>
+              <dd className={loadingClassName}>
                 {stats.server_version}
-              </TextListItem>
+              </dd>
             </React.Fragment>
           )}
           {stats?.platform.machine && (
             <React.Fragment>
-              <TextListItem className={loadingClassName} component="dt">
+              <dt className={loadingClassName}>
                 {t('about.server-cpu-arch')}
-              </TextListItem>
-              <TextListItem className={loadingClassName} component="dd">
+              </dt>
+              <dd className={loadingClassName}>
                 {stats.platform.machine}
-              </TextListItem>
+              </dd>
             </React.Fragment>
           )}
-        </TextList>
-      </TextContent>
+        </dl>
+      </div>
     </PfAboutModal>
   );
 };
